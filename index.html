@@ -4,7 +4,7 @@
   <script>(function(){try{var t=localStorage.getItem('ya_theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Portfolio de Yanis Astier, étudiant en BTS SIO option SISR au Lycée Le Rebours (Paris 13)."/>
+  <meta name="description" content="Portfolio de Yanis Astier, étudiant en BTS SIO option SISR au Lycée Le Rebours (Paris 13), à la recherche d'une alternance débt septembre 2027 dans l'optique de réaliser une 3ème année de licence à la suite de mon BTS SIO."/>
   <title>Yanis Astier — Portfolio BTS SIO SISR</title>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
   <style>
@@ -15,8 +15,7 @@
       --text:#f0f0f8;--muted:#b0b0c8;--card:#13131f;--soft:#c8c8e0;
       --nav-bg:rgba(7,7,13,.9);--menu-bg:rgba(7,7,13,.98);--grid:rgba(255,255,255,.012);
       --nav-h:64px;
-      --title-weight:600; /* graisse des grands titres : plus bas = moins étiré (Syne s'élargit avec la graisse) */
-      /* marge latérale : 3rem minimum, contenu centré et limité à ~1240px sur grand écran */
+      --title-weight:600;
       --pad-x:max(3rem,calc((100% - 1240px)/2));
     }
     html[data-theme="light"]{
@@ -61,8 +60,10 @@
 
     /* ── HERO ── */
     #hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--nav-h) + 3rem) var(--pad-x) 5rem}
-    .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:'DM Mono',monospace;font-size:.72rem;color:var(--accent);letter-spacing:.12em;margin-bottom:1.8rem;animation:up .8s .05s both}
-    .eyebrow::before,.eyebrow::after{content:'';display:block;width:22px;height:1px;background:var(--accent)}
+    .status-pill{display:inline-flex;align-items:center;gap:.55rem;padding:.45rem 1rem;border:1px solid var(--accent);background:rgba(0,229,160,.08);font-family:'DM Mono',monospace;font-size:.7rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.1rem;animation:up .8s both}
+    .status-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:pulse 2s infinite}
+    .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted);letter-spacing:.12em;margin-bottom:1.6rem;animation:up .8s .05s both}
+    .eyebrow::before,.eyebrow::after{content:'';display:block;width:22px;height:1px;background:var(--border)}
     .hero-name{font-size:clamp(3.2rem,10vw,8rem);font-weight:var(--title-weight);line-height:.88;letter-spacing:-.03em;animation:up .85s .1s both}
     .hero-name .stroke{color:transparent;-webkit-text-stroke:1.5px var(--accent)}
     .hero-sub{margin:2rem auto 0;max-width:560px;font-size:1rem;color:var(--muted);line-height:1.75;animation:up .85s .2s both}
@@ -270,6 +271,7 @@
     @keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
     @keyframes fade{from{opacity:0}to{opacity:1}}
     @keyframes spin{from{transform:translateY(-50%) rotate(0deg)}to{transform:translateY(-50%) rotate(360deg)}}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
     .sr{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
     .sr.vis{opacity:1;transform:translateY(0)}
     @media(prefers-reduced-motion:reduce){
@@ -338,14 +340,15 @@
 
   <!-- HERO -->
   <section id="hero">
+    <div class="status-pill"><span class="status-dot"></span>À la recherche d'une alternance</div>
     <div class="eyebrow">BTS SIO SISR — Lycée Le Rebours, Paris 13</div>
     <h1 class="hero-name">
       <div>Yanis</div>
       <div class="stroke">Astier</div>
     </h1>
     <p class="hero-sub">
-      Étudiant en <strong>BTS SIO option SISR</strong>. Mon point fort : la communication et le travail en équipe.
-      Côté technique, je construis mes bases en réseaux et en systèmes.
+      Étudiant en <strong>BTS SIO option SISR</strong>, à la recherche d'une <strong>alternance</strong> en administration systèmes et réseaux.
+      Mon point fort : la communication et le travail en équipe.
     </p>
     <div class="hero-btns">
       <button onclick="openContactModal()" class="btn btn-p">Me contacter</button>
@@ -371,8 +374,8 @@
       <h2 class="sec-title">Curieux,<br/>rigoureux &amp;<br/>à l'écoute.</h2>
       <p class="about-text">
         Né le <span class="hl">19 septembre 2007</span>, je suis en 2ème année de <span class="hl">BTS SIO option SISR</span>
-        au Lycée Le Rebours (Paris 13). J'ai découvert l'informatique en entreprise dès la 3ème, lors d'un stage chez
-        <span class="hl">Capgemini</span>.
+        au Lycée Le Rebours (Paris 13) et je recherche une <span class="hl">alternance</span> pour poursuivre ma montée en compétences.
+        J'ai découvert l'informatique en entreprise dès la 3ème, lors d'un stage chez <span class="hl">Capgemini</span>.
       </p>
       <p class="about-text">
         À l'aise à l'oral et en équipe, j'aime écouter, expliquer clairement et <span class="hl">faire circuler l'information</span>.
@@ -388,6 +391,10 @@
     <div>
       <div class="label">Coordonnées</div>
       <div class="info-stack">
+        <div class="info-row sr">
+          <span class="info-ico">💼</span>
+          <div><div class="info-lbl">Statut</div><div class="info-val" style="color:var(--accent)">Recherche d'alternance</div></div>
+        </div>
         <div class="info-row sr">
           <span class="info-ico">✉️</span>
           <div><div class="info-lbl">Email</div><div class="info-val"><a href="mailto:yastier@lerebours.fr">yastier@lerebours.fr</a></div></div>
@@ -781,7 +788,7 @@
   <!-- CONTACT -->
   <section id="contact">
     <h2 class="contact-title">Restons<br/><span class="ac">en contact.</span></h2>
-    <p class="contact-sub">Une question sur mon parcours ou mes projets ? N'hésitez pas à m'écrire.</p>
+    <p class="contact-sub">Une opportunité d'alternance, une question sur mon parcours ou mes projets ? N'hésitez pas à m'écrire.</p>
     <div class="contact-links">
       <button class="clink p" onclick="openContactModal()">✉ Me contacter</button>
     </div>
